@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Selamat Datang - E-Arsip SPPD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-bg">
+  <div class="login-card centered">
+    <img src="logo.png" alt="Logo" class="logo">
+    <h1>Selamat Datang di<br>E-Arsip SPPD<br>Bawaslu Bolsel</h1>
+    <form id="loginForm" class="login-form">
+      <input id="username" type="text" placeholder="Username" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button type="submit" class="btn btn-primary">Masuk</button>
+      <p class="muted">Username: <b>admin</b> &nbsp; Password: <b>12345</b></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (user === 'admin' && pass === '12345') {
+        localStorage.setItem('loggedIn','true');
+        location.href = 'dashboard.html';
+      } else {
+        alert('Username atau password salah');
+      }
+    });
+  </script>
+</body>
+</html>

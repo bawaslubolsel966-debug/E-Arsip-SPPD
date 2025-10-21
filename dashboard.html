@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Arsip SPPD Bawaslu Bolsel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="logo.png" class="header-logo" alt="logo">
+      <h1>E-Arsip SPPD Bawaslu Bolsel</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Input Data SPPD</h2>
+      <form id="sppdForm" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="col"><input name="tahapKegiatan" placeholder="Tahap Kegiatan" required></div>
+          <div class="col"><input name="sumberDana" placeholder="Sumber Dana" required></div>
+          <div class="col"><input name="tahunAnggaran" type="number" placeholder="Tahun Anggaran" required></div>
+          <div class="col"><input name="noSurat" placeholder="No Surat Tugas" required></div>
+          <div class="col"><label>Tanggal Berangkat</label><input name="tglBerangkat" type="date" required></div>
+          <div class="col"><label>Tanggal Kembali</label><input name="tglKembali" type="date" required></div>
+          <div class="col"><input name="asal" placeholder="Daerah Asal" required></div>
+          <div class="col"><input name="tujuan" placeholder="Daerah Tujuan" required></div>
+          <div class="col"><input name="jumlah" type="number" placeholder="Jumlah SPPD" required></div>
+          <div class="col"><textarea name="keterangan" placeholder="Keterangan" rows="2"></textarea></div>
+          <div class="col file"><label>Upload Bukti (PDF/JPG/PNG)</label><input type="file" name="buktiFile" accept=".pdf,.jpg,.jpeg,.png"></div>
+          <div class="col full"><button type="submit" class="btn btn-primary">💾 Simpan Data</button></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>📂 Data Arsip SPPD</h2>
+      <input id="searchInput" class="search" placeholder="🔍 Cari data berdasarkan tahap, tahun, atau tujuan">
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>No</th><th>Tahap</th><th>Sumber</th><th>Tahun</th><th>No Surat</th>
+              <th>Tgl Berangkat</th><th>Tgl Kembali</th><th>Asal</th><th>Tujuan</th>
+              <th>Jumlah</th><th>Keterangan</th><th>Bukti</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="btnLogout" class="btn btn-logout">Keluar</button>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
